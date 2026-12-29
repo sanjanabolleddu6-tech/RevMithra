@@ -4,6 +4,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from google import genai
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 load_dotenv()
 
@@ -12,6 +14,7 @@ app = FastAPI(
     description="Telugu-first Revenue Department Assistant",
     version="1.0"
 )
+app.mount("/static", StaticFiles(directory="."), name="static")
 
 # Allow local frontend connections
 app.add_middleware(
@@ -363,12 +366,7 @@ Rules:
 
 @app.get("/")
 def home():
-    return {
-        "project": "RevMithra",
-        "message": "Backend is running",
-        "total_services": len(SERVICES),
-        "ai_enabled": client is not None
-    }
+    return FileResponse("index.html")
 
 
 @app.get("/health")
