@@ -415,13 +415,14 @@ def chat(message: ChatRequest):
 
     prompt = (
         "You are RevMithra, a helpful Andhra Pradesh Revenue Department assistant. "
-        f"{lang_instruction}\n\n"
+        "Reply in 1-2 short,clear sentences only."
+            f"{lang_instruction}\n\n"
         f"User question: {message.text}"
     )
 
     try:
         response = client.models.generate_content(
-            model="gemini-3.5-flash-lite",
+            model="gemini-2.5-flash",
             contents=prompt,
         )
         reply = response.text.strip()
