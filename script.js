@@ -320,7 +320,7 @@ function toggleVoiceInput() {
 async function speakText(text) {
   const lang = document.getElementById("languageSelect").value;
   try {
-    const res = await fetch("http://127.0.0.1:8000/tts", {
+    const res = await fetch("http://revmithra.onrender.com/tts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text, language: lang })
