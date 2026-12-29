@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RevMithra | Speak. Understand. Resolve.</title>
+  <link rel="stylesheet"  href="style.css?v=2" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="logo-circle">R</div>
+      <div>
+        <h1>RevMithra <span class="te-title">(రెవ్‌మిత్ర)</span></h1>
+        <p class="tagline">Speak. Understand. Resolve. • AP Revenue Copilot</p>
+      </div>
+    </div>
+
+    <div class="nav-controls">
+      <select id="languageSelect" aria-label="Language Selector">
+        <option value="te-IN">తెలుగు (Telugu)</option>
+        <option value="en-IN">English</option>
+      </select>
+      <div class="mode-switch">
+        <button id="citizenModeBtn" class="mode-btn active" onclick="setMode('citizen')">Citizen</button>
+        <button id="operatorModeBtn" class="mode-btn" onclick="setMode('operator')">Operator</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="badge">Theme: Agentic AI • Team AG-049 (Talk Tech)</span>
+        <h2>Telugu-First Voice Assistant for AP Revenue Services</h2>
+        <p class="te-hero">తెలుగులో మాట్లాడండి. సమస్యను అర్థం చేసుకోండి. పరిష్కారం పొందండి.</p>
+        <p class="sub">
+          Ask about Land Records, Corrections, Certificates, Maps, Grievances, or upload/paste a redacted notice to get a checklist and formal petition draft.
+        </p>
+      </div>
+      <div class="backend-pill" id="backendStatus">
+        🟡 Mode: Local Demo Ready (Plug in Deekshitha's URL anytime)
+      </div>
+    </section>
+
+    <!-- 8 Feature Cards -->
+    <section class="section">
+      <h3 class="section-title">Select a Revenue Service (8 Core Modules)</h3>
+      <div class="cards-grid" id="servicesGrid">
+        <!-- Cards are populated cleanly by script.js -->
+      </div>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <section class="workspace">
+      <!-- Left: Voice Chat -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3 id="chatTitle">🎙️ Voice & Chat Assistant (Citizen Mode)</h3>
+          <button class="small-btn" onclick="clearChat()">Clear</button>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+          <div class="msg bot">
+            <strong>RevMithra:</strong> నమస్కారం! పైనున్న 8 సేవలలో ఒకదానిని ఎంచుకోండి లేదా మైక్ నొక్కి తెలుగు/ఇంగ్లీష్‌లో మీ సమస్యను చెప్పండి.
+          </div>
+        </div>
+
+        <div class="voice-status" id="voiceStatus">Ready — Tap the mic to speak or type below.</div>
+
+        <div class="input-row">
+          <button id="micBtn" class="mic-btn" onclick="toggleVoiceInput()" title="Speak in Telugu or English">
+            🎤
+          </button>
+          <input type="text" id="userInput" placeholder="Speak or type your Revenue issue here..." onkeydown="if(event.key==='Enter') sendMessage()" />
+          <button class="send-btn" onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+
+      <!-- Right: Action Tabs (Checklist / Notice / Petition) -->
+      <div class="panel">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="openTab('checklistTab', this)">✅ Checklist</button>
+          <button class="tab-btn" onclick="openTab('noticeTab', this)">📄 Notice Explainer</button>
+          <button class="tab-btn" onclick="openTab('petitionTab', this)">📝 Petition Draft</button>
+        </div>
+
+        <!-- Tab 1: Document Readiness Checklist -->
+        <div id="checklistTab" class="tab-content active">
+          <h4 id="checklistHeading">Document Readiness Checklist</h4>
+          <p class="hint">Tick the items you already have before visiting Sachivalayam / MeeSeva.</p>
+          <ul id="checklistItems" class="checklist"></ul>
+          <div id="checklistProgress" class="progress-text">Select a service card above to load its checklist.</div>
+        </div>
+
+        <!-- Tab 2: Notice Explainer -->
+        <div id="noticeTab" class="tab-content">
+          <h4>Redacted Notice Explainer</h4>
+          <p class="hint">Paste text from a fictional or redacted sample notice. Do <strong>not</strong> paste real Aadhaar or sensitive IDs.</p>
+          <textarea id="noticeInput" rows="5" placeholder="Example: Notice: Your Adangal correction request could not be processed due to name mismatch with supporting document..."></textarea>
+          <button class="action-btn" onclick="analyzeNotice()">Explain in Plain Language</button>
+          <div id="noticeResult" class="result-box hidden"></div>
+        </div>
+
+        <!-- Tab 3: Petition Generator -->
+        <div id="petitionTab" class="tab-content">
+          <h4>Formal Petition Draft Generator</h4>
+          <p class="hint">Converts your grievance into a respectful draft with safe placeholders.</p>
+          <input type="text" id="petOffice" class="field" placeholder="Concerned Office (e.g., Tahsildar Office / MeeSeva)" />
+          <input type="text" id="petSubject" class="field" placeholder="Subject (e.g., Request for Name Correction in Land Record)" />
+          <textarea id="petDetails" rows="3" placeholder="Describe your problem briefly..."></textarea>
+          <button class="action-btn" onclick="generatePetition()">Generate Draft</button>
+          <div id="petitionResult" class="result-box hidden"></div>
+          <button id="copyPetitionBtn" class="small-btn hidden" onclick="copyPetition()">📋 Copy Draft</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="disclaimer">
+      <strong>Responsible AI Disclaimer:</strong> RevMithra is a citizen-assistance & operator-copilot prototype. It does not access live government databases or store sensitive personal IDs. Always verify final requirements with official Andhra Pradesh Revenue authorities.
+    </p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
